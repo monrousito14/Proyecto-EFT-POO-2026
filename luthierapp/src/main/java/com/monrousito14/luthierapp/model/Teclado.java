@@ -9,9 +9,65 @@ public class Teclado extends Instrumento{
             Musico musico, int teclas, String tipoAccion) {
                 
         super(codigo, marca, modelo, anioFabricacion, costoBase, estado, musico);
-        this.teclas = teclas;
-        this.tipoAccion = tipoAccion;
+        setTeclas(teclas);
+        setTipoAccion(tipoAccion);
     }
+    
+    public int getTeclas(){
+        return this.teclas;
+    }
+
+    public String getTipoAccion(){
+        return this.tipoAccion;
+    }
+
+    public void setTeclas(int teclas){
+
+        if(teclas <= 0){
+            throw new IllegalArgumentException("Las teclas no puedes ser 0 o negativas");
+
+        } 
+
+        if (teclas == 25 || teclas == 49 || teclas == 61 || teclas == 76 || teclas == 88){
+            this.teclas = teclas;
+        } else{
+            throw new IllegalArgumentException("Solo se permite números como 25, 49, 61, 76 y 88");}
+
+    }
+
+
+    public void setTipoAccion(String tipoAccion){
+
+        if(tipoAccion == null || tipoAccion.trim().isBlank()){
+            throw new IllegalArgumentException("El tipo de accion no puede estar vacio");
+        }
+
+        if(tipoAccion.equals("Sin peso")){
+            this.tipoAccion = tipoAccion;
+
+        
+        }else if (tipoAccion.equals("Semipesada")){
+            this.tipoAccion = tipoAccion;
+
+        } else if (tipoAccion.equals("Pesada")){
+            this.tipoAccion = tipoAccion;
+        } else { 
+        throw new IllegalArgumentException("El tipo de accion es invalido");}
+        
+
+    }   
+
+    @Override
+    public double calcularCostoCalibracion() {
+        double costo = getCostoBase();
+        costo = costo + 200 * teclas;
+        if(tipoAccion.equals("Pesada")){
+
+            costo = costo + 10000;
+        }
+        return costo;
+    }
+
 
 
 }

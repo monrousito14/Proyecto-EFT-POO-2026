@@ -4,9 +4,4 @@ public interface GeneradorOrdenServicio {
 
     String generarResumenOrden();
 
-
-
-
-
-
 }
