@@ -13,5 +13,35 @@ public class Percusion extends Instrumento {
         this.tipoParche = tipoParche;
     }
 
+    public int getPiezas() {
+        return piezas;
+    }
+
+    public void setPiezas(int piezas) {
+
+        if (piezas <= 0) {
+            throw new IllegalArgumentException("Cantidad de piezas debe ser mayor a 0!");
+        }
+        else {
+            this.piezas = piezas;
+        }
+    }
+
+    public String getTipoParche() {
+        return tipoParche;
+    }
+
+    public void setTipoParche(String tipoParche) {
+        
+        if (tipoParche == null || tipoParche.isBlank()) {
+            throw new IllegalArgumentException("El tipo de parche no puede estar vacio");
+        }
+        else {
+            this.tipoParche = tipoParche;
+        }
+    }
+
+    @Override 
+    public abstract double calcularCostoCalibracion();
    
 }
