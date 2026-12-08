@@ -1,18 +1,21 @@
-    package com.monrousito14.luthierapp.model;
+package com.monrousito14.luthierapp.model;
 
-    public class Musico {
+import java.util.ArrayList;
+
+public class Musico {
 
         private String rut;
         private String nombre;
         private String apellido;
-        private int telefono;
+        private String telefono;
         private String correo;
+        private ArrayList<Instrumento> instrumentos = new ArrayList<>();
 
-        public Musico(String rut, String nombre, String apellido, int telfono, String correo) {
+        public Musico(String rut, String nombre, String apellido, String telefono, String correo) {
             setRut(rut);
             setNombre(nombre);
             setApellido(apellido);
-            setTelefono(telfono);
+            setTelefono(telefono);
             setCorreo(correo);
         }
 
@@ -28,7 +31,7 @@
             return this.apellido;
         }
 
-        public int getTelefono() {
+        public String getTelefono() {
             return this.telefono;
         }
 
@@ -56,8 +59,12 @@
             this.apellido = apellido;
         }
 
-        public void setTelefono(int telefono) {
-            if (String.valueOf(telefono).length() != 9) {
+        public void setTelefono(String telefono) {
+
+            if (telefono == null || telefono.strip().isBlank()){
+                throw new IllegalArgumentException("El campo de telefono no puede estar vacio");
+            }
+            if (!telefono.matches("[0-9]{9}")) {
                 throw new IllegalArgumentException("El telefono debe tener exactamente 9 digitos");
             }
             this.telefono = telefono;
@@ -74,6 +81,26 @@
 
             this.correo = correo;
 
+        }
+
+        public void agregarInstrumento(Instrumento instrumento){
+
+            if(instrumento == null){
+                throw new IllegalArgumentException("No es posible agregar campos vacios en Instrumentos");
+            }
+
+            instrumentos.add(instrumento);
+            
+        }
+
+        public ArrayList<Instrumento> getInstrumentos(){
+            return instrumentos;
+        }
+
+
+        @Override 
+        public String toString(){
+            return nombre + " " + apellido;
         }
 
     }
