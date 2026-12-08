@@ -194,6 +194,19 @@ public Instrumento(String codigo, String marca, String modelo, int anioFabricaci
 
 public abstract double calcularCostoCalibracion();
 
+@Override 
+
+public String generarResumenOrden () {
+
+    return "Codigo: " + getCodigo ()
+            + "\n Marca: " + getMarca ()
+            + "\n Modelo: " + getModelo ()
+            + "\n Año de Fabricacion: " + getAnioFabricacion ()
+            + "\n Musico Asociado: " + getMusico ().getNombre() + " " + getMusico (). getApellido()
+            + "\n Estado: " + getEstado ()
+            + "\n Costo de Calibracion: $" + calcularCostoCalibracion ();
+}
+
 
 
 
