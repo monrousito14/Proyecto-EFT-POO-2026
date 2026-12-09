@@ -60,7 +60,7 @@ INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_
 INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_base, tipo_instrumento, id_musico) VALUES ('INS-003', 'RECIBIDO', 'CTK-3500', 'Casio', 2016, 190000, 'TECLADO', 2);
 
 INSERT INTO guitarra (id, cuerdas, tipo_guitarra) VALUES (1, 6, 'Electrica');
-
 INSERT INTO teclado (id, teclas, tipo_accion) VALUES (2, 61, 'Semipesada');
-
 INSERT INTO percusion (id, cantidad_piezas, tipo_parche) VALUES (3  , 7, 'Remo');
+
+COMMIT;
