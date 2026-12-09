@@ -2,7 +2,6 @@ package com.monrousito14.luthierapp;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
 import com.monrousito14.luthierapp.view.View;
 
 public class Main extends Application {
