@@ -60,7 +60,6 @@ public class Guitarra extends Instrumento{
 
     }
 
-<<<<<<< HEAD
     @Override
     
     public double calcularCostoCalibracion() {
@@ -75,25 +74,5 @@ public class Guitarra extends Instrumento{
         return costo;
 
     }
-=======
-    public int getCuerdas() {
-        return cuerdas;
-    }
-
-    public void setCuerdas(int cuerdas) {
-        this.cuerdas = cuerdas;
-    }
-
-    public String getTipoGuitarra() {
-        return tipoGuitarra;
-    }
-
-    public void setTipoGuitarra(String tipoGuitarra) {
-        this.tipoGuitarra = tipoGuitarra;
-    }
-
-    @Override 
-    public  calcularCostoCalibracion();
->>>>>>> c7b5e6e (solucionando problemas en mis commit (commit individual))
 
 }

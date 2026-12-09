@@ -22,6 +22,9 @@ public class Percusion extends Instrumento {
         if (piezas <= 0) {
             throw new IllegalArgumentException("Cantidad de piezas debe ser mayor a 0!");
         }
+        else if (piezas > 12) {
+            throw new IllegalArgumentException("Superaste el limite de piezas");
+        }
         else {
             this.piezas = piezas;
         }
@@ -36,12 +39,30 @@ public class Percusion extends Instrumento {
         if (tipoParche == null || tipoParche.isBlank()) {
             throw new IllegalArgumentException("El tipo de parche no puede estar vacio");
         }
-        else {
+        if (tipoParche.equals("Normal")) {
             this.tipoParche = tipoParche;
+        }
+        else if (tipoParche.equals("Hidraulico")) {
+            this.tipoParche = tipoParche;
+        }
+        else if (tipoParche.equals("Malla")) {
+            this.tipoParche = tipoParche;
+        }
+        else {
+            throw new IllegalArgumentException("El tipo de parche es invalido");
         }
     }
 
     @Override 
-    public abstract double calcularCostoCalibracion();
+    public double calcularCostoCalibracion(){
+        double costo = getCostoBase();
+        costo = costo + 3000 * piezas;
+
+        if (tipoParche.equals("Hidraulico")) {
+            costo = costo + 10000;
+        }
+
+        return costo;
+    }
    
 }
