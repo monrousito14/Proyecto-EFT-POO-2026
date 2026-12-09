@@ -9,18 +9,18 @@ CREATE TABLE musico (
     rut VARCHAR2(12) NOT NULL UNIQUE,
     nombre VARCHAR2(20) NOT NULL,
     apellido VARCHAR2(20) NOT NULL,
-    contacto VARCHAR2(9) NOT NULL,
+    telefono VARCHAR2(9) NOT NULL,
     correo VARCHAR2(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE instrumento (
     id NUMBER(4) GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     codigo VARCHAR2(7) NOT NULL UNIQUE,
-    estado VARCHAR2(20) NOT NULL CHECK (estado IN ('RECIBIDO', 'EN CALIBRACION', 'LISTO', 'ENTREGADO')),
+    estado VARCHAR2(20) NOT NULL CHECK (estado IN ('RECIBIDO', 'EN_CALIBRACION', 'LISTO', 'ENTREGADO')),
     modelo VARCHAR2(15) NOT NULL,
     marca VARCHAR2(20) NOT NULL,
-    anio_fabricacion NUMBER(4) NOT NULL CHECK (anio_fabricacion BETWEEN 1920 AND 2026),
-    costo_base NUMBER(10) NOT NULL CHECK (costo_base > 0),
+    anio_fabricacion NUMBER(4) NOT NULL CHECK (anio_fabricacion BETWEEN 1900 AND 2026),
+    costo_base NUMBER(10) NOT NULL CHECK (costo_base BETWEEN 5000 AND 100000),
     tipo_instrumento VARCHAR2(20) NOT NULL CHECK (tipo_instrumento IN ('GUITARRA', 'TECLADO', 'PERCUSION')),
     id_musico NUMBER(4) NOT NULL,
     CONSTRAINT fk_instrumento_musico
@@ -51,16 +51,20 @@ CREATE TABLE percusion (
     FOREIGN KEY (id) REFERENCES instrumento(id)
 );
 
-INSERT INTO musico (rut, nombre, apellido, contacto, correo) VALUES ('11.111.111-1', 'Juan', 'Mosquera', '912345678', 'mosquerajuan@ejemplo.com');
-INSERT INTO musico (rut, nombre, apellido, contacto, correo) VALUES ('22.222.222-2', 'Anita', 'Gonzales', '908712345', 'anigonzales@ejemplo.com');
-INSERT INTO musico (rut, nombre, apellido, contacto, correo) VALUES ('33.333.333-3', 'Maxi', 'Rojas', '995135728', 'maxitorjs@ejemplo.com');
+INSERT INTO musico (rut, nombre, apellido, telefono, correo) VALUES ('11.111.111-1', 'Ana', 'Soto', '912345678', 'anasoto@ejemplo.com');
+INSERT INTO musico (rut, nombre, apellido, telefono, correo) VALUES ('22.222.222-2', 'Luis', 'Vera', '908712345', 'luisvera@ejemplo.com');
+INSERT INTO musico (rut, nombre, apellido, telefono, correo) VALUES ('33.333.333-3', 'Carla', 'Ruiz', '995135728', 'carlaruiz@ejemplo.com');
 
-INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_base, tipo_instrumento, id_musico) VALUES ('INS-001', 'ENTREGADO', 'tg520', 'Tagima', 2017, 260000, 'GUITARRA', 1);
-INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_base, tipo_instrumento, id_musico) VALUES ('INS-002', 'EN CALIBRACION', 'Stage Custom', 'Yamaha', 2020, 960000, 'PERCUSION', 3);
-INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_base, tipo_instrumento, id_musico) VALUES ('INS-003', 'RECIBIDO', 'CTK-3500', 'Casio', 2016, 190000, 'TECLADO', 2);
+INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_base, tipo_instrumento, id_musico) VALUES ('INS-001', 'RECIBIDO', 'Stratocaster', 'Fender', 2020, 25000, 'GUITARRA', 1);
+INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_base, tipo_instrumento, id_musico) VALUES ('INS-002', 'EN_CALIBRACION', 'P-125', 'Yamaha', 2021, 30000, 'TECLADO', 2);
+INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_base, tipo_instrumento, id_musico) VALUES ('INS-003', 'LISTO', 'Export', 'Pearl', 2022, 12000, 'PERCUSION', 3);
+INSERT INTO instrumento (codigo, estado, modelo, marca, anio_fabricacion, costo_base, tipo_instrumento, id_musico) VALUES ('INS-004', 'ENTREGADO', 'C40', 'Yamaha', 2019, 15000, 'GUITARRA', 1);
 
-INSERT INTO guitarra (id, cuerdas, tipo_guitarra) VALUES (1, 6, 'Electrica');
-INSERT INTO teclado (id, teclas, tipo_accion) VALUES (2, 61, 'Semipesada');
-INSERT INTO percusion (id, cantidad_piezas, tipo_parche) VALUES (3  , 7, 'Remo');
+INSERT INTO guitarra (id, cuerdas, tipo_guitarra) VALUES (1, 6, 'Acústica');
+INSERT INTO guitarra (id, cuerdas, tipo_guitarra) VALUES (4, 6, 'Clásica');
+
+INSERT INTO teclado (id, teclas, tipo_accion) VALUES (2, 88, 'Pesada');
+
+INSERT INTO percusion (id, cantidad_piezas, tipo_parche) VALUES (3, 8, 'Natural');
 
 COMMIT;

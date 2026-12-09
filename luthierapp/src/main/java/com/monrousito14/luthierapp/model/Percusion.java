@@ -9,8 +9,8 @@ public class Percusion extends Instrumento {
             Musico musico, int piezas, String tipoParche) {
 
         super(codigo, marca, modelo, anioFabricacion, costoBase, estado, musico);
-        this.piezas = piezas;
-        this.tipoParche = tipoParche;
+        setPiezas(piezas);
+        setTipoParche(tipoParche);
     }
 
     public int getPiezas() {
@@ -21,11 +21,9 @@ public class Percusion extends Instrumento {
 
         if (piezas <= 0) {
             throw new IllegalArgumentException("Cantidad de piezas debe ser mayor a 0!");
-        }
-        else if (piezas > 12) {
+        } else if (piezas > 12) {
             throw new IllegalArgumentException("Superaste el limite de piezas");
-        }
-        else {
+        } else {
             this.piezas = piezas;
         }
     }
@@ -35,34 +33,36 @@ public class Percusion extends Instrumento {
     }
 
     public void setTipoParche(String tipoParche) {
-        
+
         if (tipoParche == null || tipoParche.isBlank()) {
             throw new IllegalArgumentException("El tipo de parche no puede estar vacio");
         }
-        if (tipoParche.equals("Normal")) {
+        if (tipoParche.equalsIgnoreCase("Sintético")) {
             this.tipoParche = tipoParche;
-        }
-        else if (tipoParche.equals("Hidraulico")) {
+        } else if (tipoParche.equalsIgnoreCase("Natural")) {
             this.tipoParche = tipoParche;
-        }
-        else if (tipoParche.equals("Malla")) {
-            this.tipoParche = tipoParche;
-        }
-        else {
+        } else {
             throw new IllegalArgumentException("El tipo de parche es invalido");
         }
     }
 
-    @Override 
-    public double calcularCostoCalibracion(){
+    @Override
+    public double calcularCostoCalibracion() {
         double costo = getCostoBase();
         costo = costo + 3000 * piezas;
 
-        if (tipoParche.equals("Hidraulico")) {
-            costo = costo + 10000;
+        if (tipoParche.equalsIgnoreCase("Natural")) {
+            costo = costo + 4000;
         }
 
         return costo;
     }
-   
+
+    @Override
+    public String getTipo() {
+        return "PERCUSION";
+    }
+
+    
+
 }
