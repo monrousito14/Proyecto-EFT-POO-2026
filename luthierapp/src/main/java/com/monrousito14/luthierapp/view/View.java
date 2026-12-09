@@ -100,7 +100,7 @@ public class View {
 
         Label cantidad = new Label ("Instrumentos Registrados: 0");
         Label costoTotal = new Label ("Costo total: $0");
-
+ 
         VBox indicadores = new VBox (8);
         indicadores.getChildren().addAll(cantidad, costoTotal);
 
