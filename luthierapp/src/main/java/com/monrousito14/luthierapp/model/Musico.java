@@ -40,24 +40,33 @@ public class Musico {
         }
 
         public void setRut(String rut) {
-            if (rut == null || rut.trim().isEmpty()) {
-                throw new IllegalArgumentException("El rut no puede estar vacio");
+            if (rut == null || rut.isBlank() || rut.length() > 12) {
+                throw new IllegalArgumentException("El rut no puede estar vacio ni superar los 12 caracteres");
             }
 
             this.rut = rut;
         }
 
         public void setNombre(String nombre) {
-            if (nombre == null || nombre.trim().isEmpty()) {
-                throw new IllegalArgumentException("El nombre no puede estar vacio");
+            if (nombre == null || nombre.isBlank() || nombre.length() > 20) {
+                throw new IllegalArgumentException("El nombre no puede estar vacio ni superar los 20 caracteres");
             }
 
             this.nombre = nombre;
         }
 
         public void setApellido(String apellido) {
-            this.apellido = apellido;
-        }
+
+            if (apellido == null || apellido.isBlank() || apellido.length() > 20) {
+
+                throw new IllegalArgumentException("El apellido no puede estar vacio ni superar los 20 caracteres");
+
+            } else {
+
+                this.apellido = apellido;
+            }
+
+           }
 
         public void setTelefono(String telefono) {
 

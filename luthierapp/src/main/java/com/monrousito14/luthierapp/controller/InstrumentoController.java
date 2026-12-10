@@ -1,47 +1,47 @@
 package com.monrousito14.luthierapp.controller;
 
-import com.monrousito14.luthierapp.dao.InstrumentoDAO;
+import com.monrousito14.luthierapp.repository.InstrumentoRepository;
 import com.monrousito14.luthierapp.model.Instrumento;
 import java.util.List;
 
 public class InstrumentoController {
     
-    private InstrumentoDAO dao;
+    private InstrumentoRepository repository;
 
-    public InstrumentoController(InstrumentoDAO dao){
-        this.dao = dao;
+    public InstrumentoController(InstrumentoRepository repository){
+        this.repository = repository;
     }
 
     public boolean registrarInstrumento(Instrumento instrumento){
 
         if (instrumento == null) {
-            throw new IllegalArgumentException("El isntrumento no puede ser nulo");
+            throw new IllegalArgumentException("El instrumento no puede ser nulo");
         }
 
-        return dao.registrar(instrumento);
+        return repository.guardar(instrumento);
     }
 
     public List<Instrumento> listarInstrumentos(){
         
-        return dao.listarTodos();
+        return repository.obtenerTodos();
     }
 
-    public Instrumento buscaInstrumento(String codigo){
+    public Instrumento buscarInstrumento(String codigo){
 
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El codigo no puede estar vacio!");
         }
 
-        return dao.buscarPorCodigo(codigo);
+        return repository.buscarPorCodigo(codigo);
     }
 
     public boolean actualizarInstrumento(Instrumento instrumento){
         
         if (instrumento == null) {
-            throw new IllegalArgumentException("El instrumento no puede estar vacio");
+            throw new IllegalArgumentException("El instrumento no puede ser nulo");
         }
 
-        return dao.actualizar(instrumento);
+        return repository.actualizar(instrumento);
     }
 
     public boolean eliminarInstrumento(String codigo){
@@ -50,6 +50,6 @@ public class InstrumentoController {
             throw new IllegalArgumentException("El codigo no puede estar vacio!");
         }
 
-        return dao.eliminar(codigo);
+        return repository.eliminar(codigo);
     }
 }

@@ -12,9 +12,9 @@ public abstract class Instrumento implements GeneradorOrdenServicio {
 
     public void setMarca(String marca) {
 
-        if (marca == null || marca.isBlank() || marca.length() < 2 || marca.length() > 30) {
+        if (marca == null || marca.isBlank() || marca.length() < 2 || marca.length() > 20) {
 
-            throw new IllegalArgumentException("La marca del instrumento debe tener entre 2 y 30 caracteres");
+            throw new IllegalArgumentException("La marca del instrumento debe tener entre 2 y 20 caracteres");
 
         } else {
 
@@ -24,9 +24,9 @@ public abstract class Instrumento implements GeneradorOrdenServicio {
     }
 
     public void setModelo(String modelo) {
-        if (modelo == null || modelo.isBlank() || modelo.length() < 2 || modelo.length() > 30) {
+        if (modelo == null || modelo.isBlank() || modelo.length() < 2 || modelo.length() > 15) {
 
-            throw new IllegalArgumentException("El modelo del instrumento debe tener entre 2 y 30 caracteres");
+            throw new IllegalArgumentException("El modelo del instrumento debe tener entre 2 y 15 caracteres");
 
         } else {
 
@@ -50,7 +50,7 @@ public abstract class Instrumento implements GeneradorOrdenServicio {
 
     public void setCostoBase(double costoBase) {
 
-        if (costoBase < 5000 || costoBase > 100000) {
+        if (!Double.isFinite(costoBase) || costoBase < 5000 || costoBase > 100000) {
 
             throw new IllegalArgumentException("El costo base del instrumento debe estar entre 5000 y 100000");
 
@@ -127,9 +127,9 @@ public abstract class Instrumento implements GeneradorOrdenServicio {
 
         }
 
-        if (marca == null || marca.isBlank() || marca.length() < 2 || marca.length() > 30) {
+        if (marca == null || marca.isBlank() || marca.length() < 2 || marca.length() > 20) {
 
-            throw new IllegalArgumentException("La marca del instrumento debe tener entre 2 y 30 caracteres");
+            throw new IllegalArgumentException("La marca del instrumento debe tener entre 2 y 20 caracteres");
 
         } else {
 
@@ -137,9 +137,9 @@ public abstract class Instrumento implements GeneradorOrdenServicio {
 
         }
 
-        if (modelo == null || modelo.isBlank() || modelo.length() < 2 || modelo.length() > 30) {
+        if (modelo == null || modelo.isBlank() || modelo.length() < 2 || modelo.length() > 15) {
 
-            throw new IllegalArgumentException("El modelo del instrumento debe tener entre 2 y 30 caracteres");
+            throw new IllegalArgumentException("El modelo del instrumento debe tener entre 2 y 15 caracteres");
 
         } else {
 
@@ -156,7 +156,7 @@ public abstract class Instrumento implements GeneradorOrdenServicio {
 
         }
 
-        if (costoBase < 5000 || costoBase > 100000) {
+        if ( !Double.isFinite(costoBase) || costoBase < 5000 || costoBase > 100000) {
 
             throw new IllegalArgumentException("El costo base del instrumento debe estar entre 5000 y 100000");
 

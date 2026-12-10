@@ -27,4 +27,14 @@ public class InstrumentoRepository {
         return instrumentoDAO.buscarPorCodigo(codigo);
     }
     
+    public boolean actualizar (Instrumento instrumento) {
+
+        return instrumentoDAO.actualizar(instrumento);
+    }
+
+    public boolean eliminar (String codigo) {
+
+        return instrumentoDAO.eliminar(codigo);
+
+    }
 }
