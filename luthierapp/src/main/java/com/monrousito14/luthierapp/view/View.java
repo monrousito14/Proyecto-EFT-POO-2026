@@ -1,20 +1,37 @@
 package com.monrousito14.luthierapp.view;
 
-import javafx.scene.layout.BorderPane;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.control.Button;
+import com.monrousito14.luthierapp.model.Estado;
+import com.monrousito14.luthierapp.model.Instrumento;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-
-
-import javafx.scene.control.TableView;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 
 public class View {
 
     private BorderPane root;
+    private TableView <Instrumento> tablaInstrumentos = new TableView<>();
+    private ObservableList<Instrumento> datos = FXCollections.observableArrayList();
+    private TextField buscador = new TextField();
+    private Label lblCantidad = new Label();
+    private Label lblCostoTotal = new Label();
+    private Button btnNuevo = new Button ("Nuevo");
+    private Button btnEditar = new Button ("Editar");
+    private Button btnEliminar = new Button ("Eliminar");
+    private Button btnResumen = new Button("Resumen");
+
     
     public View() {
         this.root = new BorderPane();
@@ -52,57 +69,105 @@ public class View {
         root.setTop(header);
 
         Label tituloSeccion = new Label ("Instrumentos Registrados");
-
-        TextField buscador = new TextField();
-        buscador.setPromptText("Buscar por codigo, marca, modelo o musico...");
-
-        VBox contenido = new VBox (15);
-        contenido.getChildren().addAll(tituloSeccion, buscador);
-
-        contenido.setStyle(
-
-            "-fx-background-color: #F1F2F5;" +
-            "-fx-padding: 25px;"
-        );
-
         tituloSeccion.setStyle(
 
-            "-fx-font-size: 20px;" +
-            "-fx-font-weight: bold;" +
+            "-fx-font-size: 20px;" + 
+            "-fx-font-weight: bold;" + 
             "-fx-text-fill: #1E385B;"
         );
 
+        buscador.setPromptText("Buscar por codigo, marca, modelo o musico...");
         buscador.setStyle(
-
-            "-fx-background-color: white;" +
+            "-fx-background-color: #ffffff;" +
             "-fx-pref-height: 35px;"
         );
 
-        TableView <String> tablaInstrumentos = new TableView<>();
+        buscador.textProperty().addListener((observable, oldValue, newText) -> aplicarFiltro(newText));
 
-        TableColumn <String, String> colCodigo = new TableColumn <>("Codigo");
-        TableColumn <String, String> colTipo = new TableColumn <>("Tipo");
-        TableColumn <String, String> colMarca = new TableColumn <>("Marca");
-        TableColumn <String, String> colModelo = new TableColumn <>("Modelo");
-        TableColumn <String, String> colMusico = new TableColumn <>("Musico");
-        TableColumn <String, String> colEstado = new TableColumn <>("Estado");
-        TableColumn <String, String> colCosto = new TableColumn <>("Costo");
+        TableColumn <Instrumento, String> colCodigo = new TableColumn <>("Codigo");
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        
+        TableColumn <Instrumento, String> colTipo = new TableColumn <>("Tipo");
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
 
-        tablaInstrumentos.getColumns().addAll (colCodigo, colTipo, colMarca, colModelo, colMusico, colEstado, colCosto);
+        TableColumn <Instrumento, String> colMarca = new TableColumn <>("Marca");
+        colMarca.setCellValueFactory(new PropertyValueFactory<>("marca"));
 
-        tablaInstrumentos.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+        TableColumn <Instrumento, String> colModelo = new TableColumn <>("Modelo");
+        colModelo.setCellValueFactory(new PropertyValueFactory<>("modelo"));
 
+        TableColumn <Instrumento, String> colMusico = new TableColumn <>("Musico");
+        colMusico.setCellValueFactory(new PropertyValueFactory<>("musico"));
+
+        TableColumn <Instrumento, String> colEstado = new TableColumn <>("Estado");
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+
+        TableColumn <Instrumento, String> colCosto = new TableColumn <>("Costo");
+        colCosto.setCellValueFactory(new PropertyValueFactory<>("costoCalibracion"));
+
+        tablaInstrumentos.getColumns().add(colCodigo);
+        tablaInstrumentos.getColumns().add(colTipo);
+        tablaInstrumentos.getColumns().add(colMarca);
+        tablaInstrumentos.getColumns().add(colModelo);
+        tablaInstrumentos.getColumns().add(colMusico);
+        tablaInstrumentos.getColumns().add(colEstado);
+        tablaInstrumentos.getColumns().add(colCosto);
+
+        tablaInstrumentos.setItems(datos);
+        tablaInstrumentos.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         tablaInstrumentos.setPrefHeight(300);
 
-        contenido.getChildren().add(tablaInstrumentos);
+        tablaInstrumentos.setRowFactory(tv -> new TableRow<Instrumento>() {
+            @Override
+            protected void updateItem(Instrumento item, boolean empty) {
+                super.updateItem(item, empty);
+                if (item == null || empty) {
+                    setStyle("");
+                } else if (item.getEstado() == Estado.ENTREGADO) {
+                    setStyle(
 
+                    "-fx-background-color: #D3D3D3;"
+                    );
+
+                } else {
+                    setStyle("");
+                }
+            }
+        });
+               
+        VBox contenido = new VBox(15);
+        contenido.getChildren().addAll(tituloSeccion, buscador, tablaInstrumentos);
+        contenido.setStyle(
+
+            "-fx-background-color #F1F2F5;" +
+            "-fx-padding: 25 px;"
+        );
+
+        VBox.setVgrow(tablaInstrumentos, Priority.ALWAYS);
+        tablaInstrumentos.setMaxHeight(Double.MAX_VALUE);
+        contenido.setPadding(new Insets(25));
         root.setCenter(contenido);
 
-        Label cantidad = new Label ("Instrumentos Registrados: 0");
-        Label costoTotal = new Label ("Costo total: $0");
+
+        lblCantidad.setText("Instrumentos registrados: 0");
+        lblCantidad.setStyle(
+
+            "-fx-text-fill: #1E385B;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;"
+        );
+
+
+        lblCostoTotal.setText("Costo Total: 0");
+        lblCostoTotal.setStyle(
+
+            "-fx-text-fill: #1E385B;" +
+            "-fx-font-size: 14px;" +
+            "-fx-font-weight: bold;"
+        );
  
         VBox indicadores = new VBox (8);
-        indicadores.getChildren().addAll(cantidad, costoTotal);
+        indicadores.getChildren().addAll(lblCantidad, lblCostoTotal);
 
         indicadores.setStyle(
 
@@ -110,28 +175,11 @@ public class View {
             "-fx-padding: 15px;" 
         );
 
-        cantidad.setStyle(
-
-            "-fx-text-fill: #1E385B;" +
-            "-fx-font-size: 14px;" +
-            "-fx-font-weight: bold;"
-        );
-
-        costoTotal.setStyle(
-
-            "-fx-text-fill: #1E385B;" +
-            "-fx-font-size: 14px;" +
-            "-fx-font-weight: bold;"
-        );
-
-        Button btnNuevo = new Button ("Nuevo");
-        Button btnEditar = new Button ("Editar");
-        Button btnEliminar = new Button ("Eliminar");
 
         HBox botones = new HBox (10);
-        botones.getChildren().addAll(btnNuevo, btnEditar, btnEliminar);
+        botones.getChildren().addAll(btnNuevo, btnEditar, btnEliminar, btnResumen);
 
-        btnNuevo.setStyle(
+        btnNuevo.setStyle(  
 
             "-fx-background-color: #1E385B;" +
             "-fx-text-fill: white;" +
@@ -155,6 +203,15 @@ public class View {
             "-fx-padding: 10 20;"
         );
 
+        btnResumen.setStyle(
+
+            "-fx-background-color: #4A90E2;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10 20;"
+        );
+
+
         HBox inferior = new HBox(30);
 
         inferior.setAlignment(Pos.CENTER_LEFT);
@@ -170,11 +227,74 @@ public class View {
         root.setBottom(inferior);
     }
 
-    public BorderPane getRoot() {
+    private void aplicarFiltro(String texto){
+        if(texto == null || texto.trim().isEmpty()){
+            tablaInstrumentos.setItems(datos);
+            return;
+        }
 
-        return root;
+        String filtro = texto.toLowerCase();
+        ObservableList<Instrumento> filtrados = FXCollections.observableArrayList();
+        for (Instrumento ins : datos) {
+            if (ins.getCodigo().toLowerCase().contains(filtro) || ins.getMarca().toLowerCase().contains(filtro) || ins.getModelo().toLowerCase().contains(filtro) || ins.getMusico().toString().toLowerCase().contains(filtro)) {
+                filtrados.add(ins);
+            }
+
+        }
+
+        tablaInstrumentos.setItems(filtrados);
+
 
     }
+
+    public BorderPane getRoot(){
+        return root;
+    }
+
+    public TableView<Instrumento> getTablaInstrumentos(){
+        return tablaInstrumentos;
+    }
+
+    public ObservableList<Instrumento> getDatos(){
+        return datos;
+    }
     
+    public TextField getBuscador(){
+        return buscador;
+    }
+
+    public Label getLblCantidad(){
+        return lblCantidad;
+    }
+
+    public Label getLblCostoTotal(){
+        return lblCostoTotal;
+    }
+
+    public Button getBtnNuevo(){
+        return btnNuevo;
+    }
+
+    public Button getBtnEditar(){
+        return btnEditar;
+    }
+
+    public Button getBtnEliminar(){
+        return btnEliminar;
+    }
+
+    public Button getBtnResumen(){
+        return btnResumen;
+    }
+
+    public void actualizarIndicadores(){
+        lblCantidad.setText("Instrumentos registrados: " + datos.size());
+        long suma = 0;
+        for (Instrumento ins : datos){
+            suma += (long) ins.calcularCostoCalibracion();
+        }
+
+        lblCostoTotal.setText("Costo total: $" + suma);
+    }
     
 }
