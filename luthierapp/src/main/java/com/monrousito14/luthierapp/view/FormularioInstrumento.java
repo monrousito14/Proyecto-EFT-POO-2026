@@ -1,5 +1,8 @@
 package com.monrousito14.luthierapp.view;
 
+import com.monrousito14.luthierapp.controller.InstrumentoController;
+
+import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -9,36 +12,61 @@ public class FormularioInstrumento {
 
     private VBox root;
 
-    public FormularioInstrumento () {
+    private TextField txtCodigo;
+    private TextField txtMarca;
+    private TextField txtModelo;
+    private TextField txtAnioFabricacion;
+    private TextField txtCosto;
+
+    private TextField txtCuerdas;
+    private TextField txtTipoGuitarra;
+
+    private TextField txtTeclas;
+    private TextField txtAccion;
+
+    private TextField txtPiezas;
+    private TextField txtParche;
+
+    private Button btnRegistrar;
+
+    private ComboBox <String> cmbTipo;
+
+    private InstrumentoController controller;
+
+    public FormularioInstrumento(InstrumentoController controller) {
+
+        this.controller = controller;
 
         root = new VBox(10);
 
         Label titulo = new Label("Registrar Instrumento");
 
         Label lblCodigo = new Label("Codigo: ");
-        TextField txtCodigo = new TextField();
+        txtCodigo = new TextField();
 
         Label lblMarca = new Label("Marca: ");
-        TextField txtMarca = new TextField();
+        txtMarca = new TextField();
 
         Label lblModelo = new Label("Modelo: ");
-        TextField txtModelo = new TextField();
+        txtModelo = new TextField();
 
         Label lblAnio = new Label("Año de fabricacion: ");
-        TextField txtAnio = new TextField();
+        txtAnioFabricacion = new TextField();
 
         Label lblCosto = new Label("Costo base: ");
-        TextField txtCosto = new TextField();
+        txtCosto = new TextField();
 
         Label lblTipo = new Label("Tipo de instrumento: ");
 
-        ComboBox <String> cmbTipo = new ComboBox<>();
+        cmbTipo = new ComboBox<>();
 
         VBox camposEspecificos = new VBox(10);
 
+        btnRegistrar = new Button("Registrar instrumento");
+
         cmbTipo.getItems().addAll("Guitarra", "Teclado", "Percusion");
 
-        root.getChildren().addAll(titulo, lblCodigo, txtCodigo, lblMarca, txtMarca, lblModelo, txtModelo, lblAnio, txtAnio, lblCosto, txtCosto, lblTipo, cmbTipo, camposEspecificos);
+        root.getChildren().addAll(titulo, lblCodigo, txtCodigo, lblMarca, txtMarca, lblModelo, txtModelo, lblAnio, txtAnioFabricacion, lblCosto, txtCosto, lblTipo, cmbTipo, camposEspecificos, btnRegistrar);
 
         cmbTipo.setOnAction(e -> {
 
@@ -46,32 +74,40 @@ public class FormularioInstrumento {
 
             String tipoSeleccionado = cmbTipo.getValue();
 
-            if (tipoSeleccionado.equals("Guitarra")) {
+            if (tipoSeleccionado == null) {
+                return;
+            }
+
+            else if (tipoSeleccionado.equals("Guitarra")) {
 
                 Label lblCuerdas = new Label("Cantidad de cuerdas: ");
-                TextField txtCuerdas = new TextField();
+                txtCuerdas = new TextField();
 
                 Label lblTipoGuitarra = new Label("Tipo de guitarra: ");
-                TextField txtTipoGuitarra = new TextField();
+                txtTipoGuitarra = new TextField();
 
                 camposEspecificos.getChildren().addAll(lblCuerdas, txtCuerdas, lblTipoGuitarra, txtTipoGuitarra);
-            } else if (tipoSeleccionado.equals("Teclado")) {
+            } 
+            
+            else if (tipoSeleccionado.equals("Teclado")) {
 
                 Label lblTeclas = new Label("Cantidad de teclas: ");
-                TextField txtTeclas = new TextField();
+                txtTeclas = new TextField();
 
                 Label lblAccion = new Label("Tipo de accion: ");
-                TextField txtAccion = new TextField();
+                txtAccion = new TextField();
 
                 camposEspecificos.getChildren().addAll(lblTeclas, txtTeclas, lblAccion, txtAccion);
  
-            } else if (tipoSeleccionado.equals("Percusion")) {
+            } 
+            
+            else if (tipoSeleccionado.equals("Percusion")) {
 
                 Label lblPiezas = new Label("Cantidad de piezas: ");
-                TextField txtPiezas = new TextField();
+                txtPiezas = new TextField();
 
                 Label lblParche = new Label("Tipo de parche: ");
-                TextField txtParche = new TextField();
+                txtParche = new TextField();
 
                 camposEspecificos.getChildren().addAll(lblPiezas, txtPiezas, lblParche, txtParche);
 
