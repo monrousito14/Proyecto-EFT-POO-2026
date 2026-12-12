@@ -26,7 +26,7 @@ public class InstrumentoDAOOracle implements InstrumentoDAO{
     @Override
     public boolean registrar(Instrumento instrumento) {
     
-        if (instrumento == null) {
+        if (instrumento == null || instrumento.getMusico() == null) {
             return false;
         }
 
@@ -481,21 +481,94 @@ public class InstrumentoDAOOracle implements InstrumentoDAO{
     @Override
     public boolean eliminar(String codigo) {
     
-        String sql = "DELETE FROM instrumento WHERE codigo = ?";
+        String sqlBuscar = "SELECT id, tipo_instrumento FROM instrumento WHERE codigo = ?";
 
-        try (Connection conn = conexion.obtenerConexion();
-             PreparedStatement ps = conn.prepareStatement(sql) ) {
+        try (Connection conn = conexion.obtenerConexion()) {
 
-                ps.setString(1, codigo);
+            conn.setAutoCommit(false);
 
-                int filasEliminadas = ps.executeUpdate();
+            try {
 
-                return filasEliminadas == 1;
-             } catch (SQLException e) {
+                int id;
+                String tipo;
 
+                try (PreparedStatement ps = conn.prepareStatement(sqlBuscar)) {
+
+                    ps.setString(1, codigo);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+
+                        if (!rs.next()) {
+
+                            conn.rollback();
+                            return false;
+                        }
+
+                        id = rs.getInt("id");
+                        tipo = rs.getString("tipo_instrumento");
+                    }
+                }
+
+                String tabla;
+
+                switch (tipo) {
+                    case "GUITARRA":
+
+                    tabla = "guitarra";
+                        
+                    break;
+
+                    case "TECLADO":
+
+                    tabla = "teclado";
+
+                    break;
+
+                    case "PERCUSION" :
+
+                    tabla = "percusion";
+
+                    break;
+                
+                    default:
+
+                    throw new SQLException("Tipo de instrumento desconocido");
+                }
+
+                String sqlDetalle = "DELETE FROM " + tabla +  " WHERE id = ?";
+
+                try (PreparedStatement ps = conn.prepareStatement(sqlDetalle)) {
+
+                    ps.setInt(1, id);
+                    ps.executeUpdate();
+                }
+
+                String sqlInstrumento = "DELETE FROM instrumento WHERE id = ?";
+
+                try (PreparedStatement ps = conn.prepareStatement(sqlInstrumento)) {
+
+                    ps.setInt(1, id);
+
+                    if (ps.executeUpdate() != 1) {
+                        throw new SQLException("No se pudo eliminar el instrumento");
+                    }
+                }
+
+                conn.commit();
+                return true;
+
+            } catch (SQLException e ) {
+
+                conn.rollback();
                 e.printStackTrace();
                 return false;
-             }
+
+            }
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+            return false;
+        }
 
     }
 

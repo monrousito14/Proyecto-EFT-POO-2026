@@ -18,6 +18,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import com.monrousito14.luthierapp.controller.InstrumentoController;
 
 public class View {
 
@@ -31,9 +32,12 @@ public class View {
     private Button btnEditar = new Button ("Editar");
     private Button btnEliminar = new Button ("Eliminar");
     private Button btnResumen = new Button("Resumen");
+    private InstrumentoController controller;
 
     
-    public View() {
+    public View(InstrumentoController controller) {
+
+        this.controller = controller;
         this.root = new BorderPane();
 
         Label titulo = new Label  ("Taller de Lutheria Reloncavi");
@@ -231,6 +235,13 @@ colCosto.setCellValueFactory(cell ->
         );
 
         root.setBottom(inferior);
+
+        cargarInstrumentos();
+    }
+
+    private void cargarInstrumentos () {
+        datos.setAll(controller.listarInstrumentos());
+        actualizarIndicadores();
     }
 
     private void aplicarFiltro(String texto){
