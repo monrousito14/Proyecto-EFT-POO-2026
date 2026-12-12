@@ -1,7 +1,17 @@
 package com.monrousito14.luthierapp.view;
 
-import com.monrousito14.luthierapp.controller.InstrumentoController;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
+import com.monrousito14.luthierapp.controller.InstrumentoController;
+import com.monrousito14.luthierapp.model.Estado;
+import com.monrousito14.luthierapp.model.Instrumento;
+import com.monrousito14.luthierapp.model.Guitarra;
+import com.monrousito14.luthierapp.model.Percusion;
+import com.monrousito14.luthierapp.model.Teclado;
+import com.monrousito14.luthierapp.model.Musico;
+
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
@@ -31,6 +41,8 @@ public class FormularioInstrumento {
 
     private ComboBox <String> cmbTipo;
 
+    private ComboBox <Musico> cmbMusico;
+
     private InstrumentoController controller;
 
     public FormularioInstrumento(InstrumentoController controller) {
@@ -57,8 +69,10 @@ public class FormularioInstrumento {
         txtCosto = new TextField();
 
         Label lblTipo = new Label("Tipo de instrumento: ");
-
         cmbTipo = new ComboBox<>();
+
+        Label lblMusico = new Label("Musico: ");
+        cmbMusico = new ComboBox<>();
 
         VBox camposEspecificos = new VBox(10);
 
@@ -66,7 +80,7 @@ public class FormularioInstrumento {
 
         cmbTipo.getItems().addAll("Guitarra", "Teclado", "Percusion");
 
-        root.getChildren().addAll(titulo, lblCodigo, txtCodigo, lblMarca, txtMarca, lblModelo, txtModelo, lblAnio, txtAnioFabricacion, lblCosto, txtCosto, lblTipo, cmbTipo, camposEspecificos, btnRegistrar);
+        root.getChildren().addAll(titulo, lblCodigo, txtCodigo, lblMarca, txtMarca, lblModelo, txtModelo, lblAnio, txtAnioFabricacion, lblCosto, txtCosto, lblMusico, cmbMusico, lblTipo, cmbTipo, camposEspecificos, btnRegistrar);
 
         cmbTipo.setOnAction(e -> {
 
@@ -113,6 +127,158 @@ public class FormularioInstrumento {
 
             }
         });
+
+        btnRegistrar.setOnAction(e -> registrarInstrumento());
+        cargarMusicos();
+    }
+
+    private void cargarMusicos(){
+
+        try {
+            
+            Map<String, Musico> musicos = new LinkedHashMap<>();
+
+            for (Instrumento instrumento : controller.listarInstrumentos()) {
+                
+                musicos.putIfAbsent(instrumento.getMusico().getRut(), instrumento.getMusico());
+            }
+
+            cmbMusico.getItems().setAll(musicos.values());
+            cmbMusico.setPromptText(musicos.isEmpty() ? "No hay musicos disponibles" : "Seleccione un musico");
+        }
+        catch (RuntimeException e) {
+
+            e.printStackTrace();
+            mostrarMensaje(Alert.AlertType.ERROR, "No se pudieron cargar los musicos");
+        }
+    }
+
+    private void registrarInstrumento(){
+
+        try {
+            
+            Instrumento instrumento = crearInstrumento();
+
+            if (controller.buscarInstrumento(instrumento.getCodigo()) != null) {
+                
+                throw new IllegalArgumentException("Ya existe un instrumento con el codigo " + instrumento.getCodigo());
+            }
+
+            if (controller.registrarInstrumento(instrumento)) {
+                
+                mostrarMensaje(Alert.AlertType.INFORMATION, "Instrumento registrado correctamente");
+                limpiarCampos();
+            }
+
+            else {
+                mostrarMensaje(Alert.AlertType.ERROR, "No se pudo registrar el instrumento, por favor, revise la conexion con la base de datos");
+            }
+        }
+        catch (IllegalArgumentException e) {
+            
+            e.printStackTrace();
+            mostrarMensaje(Alert.AlertType.ERROR, e.getMessage());
+        }
+    }
+
+    private Instrumento crearInstrumento(){
+        
+        String codigo = leerTexto(txtCodigo, "Codigo");
+        String marca = leerTexto(txtMarca, "Marca");
+        String modelo = leerTexto(txtModelo, "Modelo");
+        int anio = leerEntero(txtAnioFabricacion, "Año de fabricacion");
+        int costo = leerEntero(txtCosto, "Costo base");
+
+        Musico musico = cmbMusico.getValue();
+
+        if (musico == null) {
+            
+            throw new IllegalArgumentException("Debe seleccionar un musico");
+        }
+
+        String tipo = cmbTipo.getValue();
+
+        if (tipo == null) {
+            
+            throw new IllegalArgumentException("Debe seleccionar un tipo de instrumento");
+        }
+
+        switch (tipo) {
+            case "Guitarra":
+                
+                return new Guitarra(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtCuerdas, "Cantidad de cuerdas"), leerOpcion(txtTipoGuitarra, "Tipo de guitarra", "Acustica", "Electrica", "Clasica"));
+
+            case "Teclado":
+
+                return new Teclado(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtTeclas, "Cantidad de teclas"), leerOpcion(txtAccion, "Tipo de accion", "Sin peso", "Semipesada", "Pesada"));
+
+            case "Percusion":
+
+                return new Percusion(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtPiezas, "Cantidad de piezas"), leerOpcion(txtParche, "Tipo de parche", "Sintetico", "Natural"));
+        
+            default:
+                throw new IllegalArgumentException("Tipó de instrumento no reconocido");
+        }
+    }
+
+    private String leerTexto(TextField campo, String nombre){
+
+        String valor = campo.getText().trim();
+
+        if (valor.isEmpty()) {
+            
+            throw new IllegalArgumentException("El campo " + nombre + " es obligatorio");
+        }
+        return valor;
+    }
+
+    private int leerEntero(TextField campo, String nombre){
+
+        String valor = leerTexto(campo, nombre);
+
+        try {
+            return Integer.parseInt(valor);
+        }
+        catch (NumberFormatException e) {
+            
+            throw new IllegalArgumentException("EL campo " + nombre + " debe ser un numero entero, sin puntos o comas");
+        }
+    }
+
+    private String leerOpcion(TextField campo, String nombre, String... opciones){
+
+        String valor = leerTexto(campo, nombre);
+
+        for (String opcion : opciones) {
+            
+            if (opcion.equalsIgnoreCase(valor)) {
+                
+                return opcion;
+            }
+        }
+
+        throw new IllegalArgumentException("El campo " + nombre + " solo admite: " + String.join(", ", opciones));
+    }
+
+    private void mostrarMensaje(Alert.AlertType tipo, String mensaje){
+
+        Alert alerta = new Alert(tipo);
+        
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+    }
+
+    private void limpiarCampos(){
+
+        txtCodigo.clear();
+        txtMarca.clear();
+        txtModelo.clear();
+        txtAnioFabricacion.clear();
+        txtCosto.clear();
+        cmbMusico.setValue(null);
+
+        cmbTipo.setValue(null);
     }
 
     public VBox getRoot () {
