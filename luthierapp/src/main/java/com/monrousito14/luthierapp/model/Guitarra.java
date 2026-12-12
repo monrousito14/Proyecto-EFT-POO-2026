@@ -15,11 +15,11 @@ public class Guitarra extends Instrumento {
 
             throw new IllegalArgumentException("El numero de cuerdas debe ser 6, 7 o 12");
 
-        } else {
+        } 
 
             this.cuerdas = cuerdas;
         }
-    }
+    
 
     public String getTipoGuitarra() {
         return tipoGuitarra;
@@ -31,35 +31,19 @@ public class Guitarra extends Instrumento {
                 && !tipoGuitarra.equalsIgnoreCase("Eléctrica") && !tipoGuitarra.equalsIgnoreCase("Clásica"))) {
 
             throw new IllegalArgumentException("El tipo de guitarra debe ser Acústica, Eléctrica o Clásica");
-        } else {
+        } 
 
             this.tipoGuitarra = tipoGuitarra;
         }
-    }
+    
 
     public Guitarra(String codigo, String marca, String modelo, int anioFabricacion, double costoBase, Estado estado,
             Musico musico, int cuerdas, String tipoGuitarra) {
 
         super(codigo, marca, modelo, anioFabricacion, costoBase, estado, musico);
 
-        if (cuerdas != 6 && cuerdas != 7 && cuerdas != 12) {
-
-            throw new IllegalArgumentException("El numero de cuerdas debe ser 6, 7 o 12");
-
-        } else {
-
-            this.cuerdas = cuerdas;
-        }
-
-        if (tipoGuitarra == null || tipoGuitarra.isBlank() || (!tipoGuitarra.equalsIgnoreCase("Acústica")
-                && !tipoGuitarra.equalsIgnoreCase("Eléctrica") && !tipoGuitarra.equalsIgnoreCase("Clásica"))) {
-
-            throw new IllegalArgumentException("El tipo de guitarra debe ser Acústica, Eléctrica o Clásica");
-        } else {
-
-            this.tipoGuitarra = tipoGuitarra;
-        }
-
+        setCuerdas(cuerdas);
+        setTipoGuitarra(tipoGuitarra);
     }
 
     @Override

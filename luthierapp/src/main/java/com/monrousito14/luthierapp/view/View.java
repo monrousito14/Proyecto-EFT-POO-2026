@@ -97,13 +97,19 @@ public class View {
         colModelo.setCellValueFactory(new PropertyValueFactory<>("modelo"));
 
         TableColumn <Instrumento, String> colMusico = new TableColumn <>("Musico");
-        colMusico.setCellValueFactory(new PropertyValueFactory<>("musico"));
-
+        colMusico.setCellValueFactory(cell -> new javafx.beans.property.ReadOnlyStringWrapper(cell.getValue().getMusico().toString())
+);
         TableColumn <Instrumento, String> colEstado = new TableColumn <>("Estado");
-        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+        colEstado.setCellValueFactory(cell ->
+    new javafx.beans.property.ReadOnlyStringWrapper(
+        cell.getValue().getEstado().toString()
+    )
+);
 
-        TableColumn <Instrumento, String> colCosto = new TableColumn <>("Costo");
-        colCosto.setCellValueFactory(new PropertyValueFactory<>("costoCalibracion"));
+        TableColumn<Instrumento, Number> colCosto = new TableColumn<>("Costo");
+colCosto.setCellValueFactory(cell ->
+    new javafx.beans.property.ReadOnlyObjectWrapper<>(cell.getValue().calcularCostoCalibracion())
+);
 
         tablaInstrumentos.getColumns().add(colCodigo);
         tablaInstrumentos.getColumns().add(colTipo);
@@ -139,8 +145,8 @@ public class View {
         contenido.getChildren().addAll(tituloSeccion, buscador, tablaInstrumentos);
         contenido.setStyle(
 
-            "-fx-background-color #F1F2F5;" +
-            "-fx-padding: 25 px;"
+            "-fx-background-color: #F1F2F5;" +
+            "-fx-padding: 25px;"
         );
 
         VBox.setVgrow(tablaInstrumentos, Priority.ALWAYS);
@@ -236,7 +242,12 @@ public class View {
         String filtro = texto.toLowerCase();
         ObservableList<Instrumento> filtrados = FXCollections.observableArrayList();
         for (Instrumento ins : datos) {
-            if (ins.getCodigo().toLowerCase().contains(filtro) || ins.getMarca().toLowerCase().contains(filtro) || ins.getModelo().toLowerCase().contains(filtro) || ins.getMusico().toString().toLowerCase().contains(filtro)) {
+            if (ins.getCodigo().toLowerCase().contains(filtro)
+            || ins.getTipo().toLowerCase().contains(filtro)
+            || ins.getMarca().toLowerCase().contains(filtro)
+            || ins.getModelo().toLowerCase().contains(filtro)
+            || ins.getMusico().toString().toLowerCase().contains(filtro)
+            || ins.getEstado().toString().toLowerCase().contains(filtro)) {
                 filtrados.add(ins);
             }
 
@@ -289,9 +300,9 @@ public class View {
 
     public void actualizarIndicadores(){
         lblCantidad.setText("Instrumentos registrados: " + datos.size());
-        long suma = 0;
+        double suma = 0;
         for (Instrumento ins : datos){
-            suma += (long) ins.calcularCostoCalibracion();
+            suma += ins.calcularCostoCalibracion();
         }
 
         lblCostoTotal.setText("Costo total: $" + suma);

@@ -61,21 +61,19 @@ public class Musico {
 
                 throw new IllegalArgumentException("El apellido no puede estar vacio ni superar los 20 caracteres");
 
-            } else {
+            } 
 
                 this.apellido = apellido;
             }
 
-           }
+           
 
         public void setTelefono(String telefono) {
 
-            if (telefono == null || telefono.strip().isBlank()){
-                throw new IllegalArgumentException("El campo de telefono no puede estar vacio");
+            if (telefono == null || !telefono.matches("[0-9]{9}")){
+                throw new IllegalArgumentException("El campo debe tener exactamente 9 digitos");
             }
-            if (!telefono.matches("[0-9]{9}")) {
-                throw new IllegalArgumentException("El telefono debe tener exactamente 9 digitos");
-            }
+           
             this.telefono = telefono;
         }
 
@@ -88,6 +86,11 @@ public class Musico {
                 throw new IllegalArgumentException("El correo no puede superar los 100 caracteres.");
             }
 
+            if (!correo.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+
+                throw new IllegalArgumentException("El formato del correo no es valido");
+            }
+
             this.correo = correo;
 
         }
@@ -98,12 +101,17 @@ public class Musico {
                 throw new IllegalArgumentException("No es posible agregar campos vacios en Instrumentos");
             }
 
+            if (instrumentos.contains(instrumento)) {
+
+                throw new IllegalArgumentException("El instrumento ya se encuentra registrado para este musico");
+            }
+
             instrumentos.add(instrumento);
             
         }
 
         public ArrayList<Instrumento> getInstrumentos(){
-            return instrumentos;
+            return new ArrayList<>(instrumentos);
         }
 
 

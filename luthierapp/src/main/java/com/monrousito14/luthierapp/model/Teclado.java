@@ -23,18 +23,15 @@ public class Teclado extends Instrumento {
 
     public void setTeclas(int teclas) {
 
-        if (teclas <= 0) {
-            throw new IllegalArgumentException("Las teclas no puedes ser 0 o negativas");
-
-        }
-
         if (teclas == 25 || teclas == 49 || teclas == 61 || teclas == 76 || teclas == 88) {
             this.teclas = teclas;
         } else {
             throw new IllegalArgumentException("Solo se permite números como 25, 49, 61, 76 y 88");
+
+            }
         }
 
-    }
+    
 
     public void setTipoAccion(String tipoAccion) {
 

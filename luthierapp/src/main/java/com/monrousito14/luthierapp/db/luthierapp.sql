@@ -19,7 +19,7 @@ CREATE TABLE instrumento (
     estado VARCHAR2(20) NOT NULL CHECK (estado IN ('RECIBIDO', 'EN_CALIBRACION', 'LISTO', 'ENTREGADO')),
     modelo VARCHAR2(15) NOT NULL,
     marca VARCHAR2(20) NOT NULL,
-    anio_fabricacion NUMBER(4) NOT NULL CHECK (anio_fabricacion BETWEEN 1900 AND 2026),
+    anio_fabricacion NUMBER(4) NOT NULL CHECK (anio_fabricacion >= 1900),
     costo_base NUMBER(10) NOT NULL CHECK (costo_base BETWEEN 5000 AND 100000),
     tipo_instrumento VARCHAR2(20) NOT NULL CHECK (tipo_instrumento IN ('GUITARRA', 'TECLADO', 'PERCUSION')),
     id_musico NUMBER(4) NOT NULL,
@@ -29,16 +29,16 @@ CREATE TABLE instrumento (
 
 CREATE TABLE guitarra (
     id NUMBER(4) PRIMARY KEY,
-    cuerdas NUMBER(2) NOT NULL,
-    tipo_guitarra VARCHAR2(20) NOT NULL,
+    cuerdas NUMBER(2) NOT NULL CHECK (cuerdas IN (6,7,12)),
+    tipo_guitarra VARCHAR2(20) NOT NULL CHECK (tipo_guitarra IN ('Acústica', 'Eléctrica', 'Clásica')),
     CONSTRAINT fk_guitarra_instrumento
     FOREIGN KEY (id) REFERENCES instrumento(id)
 );
 
 CREATE TABLE teclado (
     id NUMBER(4) PRIMARY KEY,
-    teclas NUMBER(2) NOT NULL,
-    tipo_accion VARCHAR2(15) NOT NULL,
+    teclas NUMBER(2) NOT NULL CHECK (teclas IN (25,49,61,76,88)),
+    tipo_accion VARCHAR2(15) NOT NULL CHECK (tipo_accion IN ('Sin peso', 'Semipesada', 'Pesada')),
     CONSTRAINT fk_teclado_instrumento
     FOREIGN KEY (id) REFERENCES instrumento(id)
 );
@@ -46,7 +46,7 @@ CREATE TABLE teclado (
 CREATE TABLE percusion (
     id NUMBER(4) PRIMARY KEY,
     cantidad_piezas NUMBER(2) NOT NULL CHECK (cantidad_piezas BETWEEN 1 AND 12),
-    tipo_parche VARCHAR2(10) NOT NULL,
+    tipo_parche VARCHAR2(10) NOT NULL CHECK (tipo_parche IN ('Sintético', 'Natural')),
     CONSTRAINT fk_percusion_instrumento
     FOREIGN KEY (id) REFERENCES instrumento(id)
 );
