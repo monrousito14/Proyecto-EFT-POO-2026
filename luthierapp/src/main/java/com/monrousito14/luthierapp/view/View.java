@@ -19,6 +19,9 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import com.monrousito14.luthierapp.controller.InstrumentoController;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
 
 public class View {
 
@@ -235,6 +238,20 @@ colCosto.setCellValueFactory(cell ->
         );
 
         root.setBottom(inferior);
+
+        btnNuevo.setOnAction(e -> {
+
+            FormularioInstrumento formulario = new FormularioInstrumento(controller);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Registrar instrumento");
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setScene(new Scene (formulario.getRoot()));
+
+            ventana.showAndWait();
+
+            cargarInstrumentos();
+        });
 
         cargarInstrumentos();
     }

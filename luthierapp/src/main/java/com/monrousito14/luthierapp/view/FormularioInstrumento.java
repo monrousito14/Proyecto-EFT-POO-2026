@@ -14,9 +14,11 @@ import com.monrousito14.luthierapp.model.Musico;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ComboBox;
+import java.text.Normalizer;
 
 public class FormularioInstrumento {
 
@@ -55,18 +57,23 @@ public class FormularioInstrumento {
 
         Label lblCodigo = new Label("Codigo: ");
         txtCodigo = new TextField();
+        txtCodigo.setPromptText("Ej: INS001");
 
         Label lblMarca = new Label("Marca: ");
         txtMarca = new TextField();
+        txtMarca.setPromptText("Ej: Yamaha");
 
         Label lblModelo = new Label("Modelo: ");
         txtModelo = new TextField();
+        txtModelo.setPromptText("Ej: F310");
 
         Label lblAnio = new Label("Año de fabricacion: ");
         txtAnioFabricacion = new TextField();
+        txtAnioFabricacion.setPromptText("Ej: 2024");
 
         Label lblCosto = new Label("Costo base: ");
         txtCosto = new TextField();
+        txtCosto.setPromptText("Ej: 100000");
 
         Label lblTipo = new Label("Tipo de instrumento: ");
         cmbTipo = new ComboBox<>();
@@ -96,9 +103,11 @@ public class FormularioInstrumento {
 
                 Label lblCuerdas = new Label("Cantidad de cuerdas: ");
                 txtCuerdas = new TextField();
+                txtCuerdas.setPromptText("Ej: 6");
 
                 Label lblTipoGuitarra = new Label("Tipo de guitarra: ");
                 txtTipoGuitarra = new TextField();
+                txtTipoGuitarra.setPromptText("Ej: Acústica");
 
                 camposEspecificos.getChildren().addAll(lblCuerdas, txtCuerdas, lblTipoGuitarra, txtTipoGuitarra);
             } 
@@ -107,9 +116,11 @@ public class FormularioInstrumento {
 
                 Label lblTeclas = new Label("Cantidad de teclas: ");
                 txtTeclas = new TextField();
+                txtTeclas.setPromptText("Ej: 61");
 
                 Label lblAccion = new Label("Tipo de accion: ");
                 txtAccion = new TextField();
+                txtAccion.setPromptText("Ej: Semipesada");
 
                 camposEspecificos.getChildren().addAll(lblTeclas, txtTeclas, lblAccion, txtAccion);
  
@@ -119,9 +130,11 @@ public class FormularioInstrumento {
 
                 Label lblPiezas = new Label("Cantidad de piezas: ");
                 txtPiezas = new TextField();
+                txtPiezas.setPromptText("Ej: 5");
 
                 Label lblParche = new Label("Tipo de parche: ");
                 txtParche = new TextField();
+                txtParche.setPromptText("Ej: Sintético");
 
                 camposEspecificos.getChildren().addAll(lblPiezas, txtPiezas, lblParche, txtParche);
 
@@ -167,7 +180,9 @@ public class FormularioInstrumento {
             if (controller.registrarInstrumento(instrumento)) {
                 
                 mostrarMensaje(Alert.AlertType.INFORMATION, "Instrumento registrado correctamente");
-                limpiarCampos();
+
+                Stage ventana = (Stage) root.getScene().getWindow();
+                ventana.close();
             }
 
             else {
@@ -176,7 +191,7 @@ public class FormularioInstrumento {
         }
         catch (IllegalArgumentException e) {
             
-            e.printStackTrace();
+            
             mostrarMensaje(Alert.AlertType.ERROR, e.getMessage());
         }
     }
@@ -206,7 +221,7 @@ public class FormularioInstrumento {
         switch (tipo) {
             case "Guitarra":
                 
-                return new Guitarra(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtCuerdas, "Cantidad de cuerdas"), leerOpcion(txtTipoGuitarra, "Tipo de guitarra", "Acustica", "Electrica", "Clasica"));
+                return new Guitarra(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtCuerdas, "Cantidad de cuerdas"), leerOpcion(txtTipoGuitarra, "Tipo de guitarra", "Acústica", "Eléctrica", "Clásica"));
 
             case "Teclado":
 
@@ -214,7 +229,7 @@ public class FormularioInstrumento {
 
             case "Percusion":
 
-                return new Percusion(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtPiezas, "Cantidad de piezas"), leerOpcion(txtParche, "Tipo de parche", "Sintetico", "Natural"));
+                return new Percusion(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtPiezas, "Cantidad de piezas"), leerOpcion(txtParche, "Tipo de parche", "Sintético", "Natural"));
         
             default:
                 throw new IllegalArgumentException("Tipó de instrumento no reconocido");
@@ -249,15 +264,22 @@ public class FormularioInstrumento {
 
         String valor = leerTexto(campo, nombre);
 
-        for (String opcion : opciones) {
-            
-            if (opcion.equalsIgnoreCase(valor)) {
-                
-                return opcion;
-            }
-        }
+       String valorNormalizado = Normalizer.normalize(valor, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase();
 
-        throw new IllegalArgumentException("El campo " + nombre + " solo admite: " + String.join(", ", opciones));
+       for (String opcion : opciones) {
+
+        String opcionNormalizada = Normalizer.normalize(opcion, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase();
+
+        if (opcionNormalizada.equals(valorNormalizado)) {
+
+            return opcion;
+        }
+       }
+
+       throw new IllegalArgumentException (
+
+        "El campo " + nombre + " Solo admite: " + String.join(", ", opciones)
+       );
     }
 
     private void mostrarMensaje(Alert.AlertType tipo, String mensaje){
@@ -276,9 +298,18 @@ public class FormularioInstrumento {
         txtModelo.clear();
         txtAnioFabricacion.clear();
         txtCosto.clear();
-        cmbMusico.setValue(null);
 
+        cmbMusico.setValue(null);
         cmbTipo.setValue(null);
+
+        txtCuerdas = null;
+        txtTipoGuitarra = null;
+
+        txtTeclas = null;
+        txtAccion = null;
+
+        txtPiezas = null;
+        txtParche = null;
     }
 
     public VBox getRoot () {
