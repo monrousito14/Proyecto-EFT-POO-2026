@@ -18,10 +18,13 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+
 import com.monrousito14.luthierapp.controller.InstrumentoController;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.stage.Modality;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 public class View {
 
@@ -251,6 +254,102 @@ colCosto.setCellValueFactory(cell ->
             ventana.showAndWait();
 
             cargarInstrumentos();
+        });
+
+        btnEditar.setOnAction(e -> {
+
+            Instrumento seleccionado = tablaInstrumentos.getSelectionModel().getSelectedItem();
+
+            if (seleccionado == null) {
+
+                Alert alerta = new Alert(Alert.AlertType.WARNING);
+                alerta.setHeaderText(null);
+                alerta.setContentText("Debe seleccionar un instrumento para editar");
+                alerta.showAndWait();
+                return;
+
+            }
+
+            FormularioInstrumento formulario = new FormularioInstrumento(controller, seleccionado);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Editar instrumento");
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setScene(new Scene(formulario.getRoot()));
+
+            ventana.showAndWait();
+
+            cargarInstrumentos();
+
+        });
+
+        btnEliminar.setOnAction(e -> {
+
+            Instrumento seleccionado = tablaInstrumentos.getSelectionModel().getSelectedItem();
+
+            if (seleccionado == null) {
+
+                Alert alerta = new Alert(Alert.AlertType.WARNING);
+                alerta.setHeaderText(null);
+                alerta.setContentText("Debe seleccionar un instrumento para eliminar");
+                alerta.showAndWait();
+                return;
+            }
+
+            Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmacion.setHeaderText(null);
+            confirmacion.setContentText(
+                "¿Esta seguro de eliminar el instrumento " + seleccionado.getCodigo() + "?"
+            );
+
+            ButtonType resultado = confirmacion.showAndWait().orElse(ButtonType.CANCEL);
+
+            if (resultado != ButtonType.OK) {
+
+                return;
+            }
+
+            boolean eliminado = controller.eliminarInstrumento(seleccionado.getCodigo());
+
+            if (eliminado) {
+
+                Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+                alerta.setHeaderText(null);
+                alerta.setContentText("Instrumento eliminado correctamente");
+                alerta.showAndWait();
+
+                cargarInstrumentos();
+
+            } else {
+
+                Alert alerta = new Alert(Alert.AlertType.ERROR);
+                alerta.setHeaderText(null);
+                alerta.setContentText("No se pudo eliminar el instrumento");
+                alerta.showAndWait();
+            }
+        });
+
+        btnResumen.setOnAction(e -> {
+
+            Instrumento seleccionado = tablaInstrumentos.getSelectionModel().getSelectedItem();
+
+            if (seleccionado == null) {
+
+                Alert alerta = new Alert(Alert.AlertType.WARNING);
+                alerta.setHeaderText(null);
+                alerta.setContentText("Debe seleccionar un instrumento para generar su resumen");
+                alerta.showAndWait();
+                return;
+            }
+
+            String resumen = seleccionado.generarResumenOrden();
+
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Resumen de orden y servicio");
+            alerta.setHeaderText("Orden de servicio - " + seleccionado.getCodigo());
+            alerta.setContentText(resumen);
+            alerta.showAndWait();
+
         });
 
         cargarInstrumentos();

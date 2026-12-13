@@ -20,6 +20,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ComboBox;
 import java.text.Normalizer;
 
+import javafx.event.ActionEvent;
+
 public class FormularioInstrumento {
 
     private VBox root;
@@ -47,47 +49,111 @@ public class FormularioInstrumento {
 
     private InstrumentoController controller;
 
+    private Instrumento instrumentoEditar;
+
     public FormularioInstrumento(InstrumentoController controller) {
 
         this.controller = controller;
 
-        root = new VBox(10);
+        root = new VBox(0);
+        
 
-        Label titulo = new Label("Registrar Instrumento");
+        root.setStyle(
+
+            "-fx-background-color: #F1F2F5;"
+        );
+
+        Label titulo = new Label("Taller de Luthería Reloncaví");
+        Label subtitulo = new Label("Gestion de Instrumentos");
+
+        VBox header = new VBox(5);
+        header.getChildren().addAll(titulo, subtitulo);
+
+        header.setStyle(
+
+            "-fx-background-color: #1E385B;" +
+            "-fx-padding: 20px;" +
+            "-fx-border-color: transparent transparent #E5B33D transparent;"  +
+            "-fx-border-width: 0 0 4 0;"
+        );
+
+        titulo.setStyle(
+
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 22px;" + 
+            "-fx-font-weight: bold;"
+        );
+
+        subtitulo.setStyle(
+
+            "-fx-text-fill: white;" +
+            "-fx-font-size: 13px;"
+        );
+
+        VBox formulario = new VBox(12);
+        formulario.setPadding(new javafx.geometry.Insets(25));
 
         Label lblCodigo = new Label("Codigo: ");
         txtCodigo = new TextField();
         txtCodigo.setPromptText("Ej: INS001");
+        txtCodigo.setMaxWidth(350);
+        estilizarCampos(txtCodigo);
 
         Label lblMarca = new Label("Marca: ");
         txtMarca = new TextField();
         txtMarca.setPromptText("Ej: Yamaha");
+        txtMarca.setMaxWidth(350);
+        estilizarCampos(txtMarca);
 
         Label lblModelo = new Label("Modelo: ");
         txtModelo = new TextField();
         txtModelo.setPromptText("Ej: F310");
+        txtModelo.setMaxWidth(350);
+        estilizarCampos(txtModelo);
 
         Label lblAnio = new Label("Año de fabricacion: ");
         txtAnioFabricacion = new TextField();
         txtAnioFabricacion.setPromptText("Ej: 2024");
+        txtAnioFabricacion.setMaxWidth(350);
+        estilizarCampos(txtAnioFabricacion);
 
         Label lblCosto = new Label("Costo base: ");
         txtCosto = new TextField();
         txtCosto.setPromptText("Ej: 100000");
+        txtCosto.setMaxWidth(350);
+        estilizarCampos(txtCosto);
 
         Label lblTipo = new Label("Tipo de instrumento: ");
         cmbTipo = new ComboBox<>();
 
+        cmbTipo.setMaxWidth(350);
+        estilizarCombo(cmbTipo);
+
         Label lblMusico = new Label("Musico: ");
         cmbMusico = new ComboBox<>();
+
+        cmbMusico.setMaxWidth(350);
+        estilizarCombo (cmbMusico);
 
         VBox camposEspecificos = new VBox(10);
 
         btnRegistrar = new Button("Registrar instrumento");
 
+        btnRegistrar.setStyle(
+
+            "-fx-background-color: #1E385B;" +
+            "-fx-text-fill: white;" +
+            "-fx-font-weight: bold;" +
+            "-fx-padding: 10px 20px;" +
+            "-fx-background-radius: 6px;" +
+            "-fx-cursor: hand"
+        );
+
         cmbTipo.getItems().addAll("Guitarra", "Teclado", "Percusion");
 
-        root.getChildren().addAll(titulo, lblCodigo, txtCodigo, lblMarca, txtMarca, lblModelo, txtModelo, lblAnio, txtAnioFabricacion, lblCosto, txtCosto, lblMusico, cmbMusico, lblTipo, cmbTipo, camposEspecificos, btnRegistrar);
+        formulario.getChildren().addAll(lblCodigo, txtCodigo, lblMarca, txtMarca, lblModelo, txtModelo, lblAnio, txtAnioFabricacion, lblCosto, txtCosto, lblMusico, cmbMusico, lblTipo, cmbTipo, camposEspecificos, btnRegistrar);
+
+        root.getChildren().addAll(header, formulario);
 
         cmbTipo.setOnAction(e -> {
 
@@ -104,10 +170,14 @@ public class FormularioInstrumento {
                 Label lblCuerdas = new Label("Cantidad de cuerdas: ");
                 txtCuerdas = new TextField();
                 txtCuerdas.setPromptText("Ej: 6");
+                txtCuerdas.setMaxWidth(350);
+                estilizarCampos(txtCuerdas);
 
                 Label lblTipoGuitarra = new Label("Tipo de guitarra: ");
                 txtTipoGuitarra = new TextField();
                 txtTipoGuitarra.setPromptText("Ej: Acústica");
+                txtTipoGuitarra.setMaxWidth(350);
+                estilizarCampos(txtTipoGuitarra);
 
                 camposEspecificos.getChildren().addAll(lblCuerdas, txtCuerdas, lblTipoGuitarra, txtTipoGuitarra);
             } 
@@ -117,10 +187,14 @@ public class FormularioInstrumento {
                 Label lblTeclas = new Label("Cantidad de teclas: ");
                 txtTeclas = new TextField();
                 txtTeclas.setPromptText("Ej: 61");
+                txtTeclas.setMaxWidth(350);
+                estilizarCampos(txtTeclas);
 
                 Label lblAccion = new Label("Tipo de accion: ");
                 txtAccion = new TextField();
                 txtAccion.setPromptText("Ej: Semipesada");
+                txtAccion.setMaxWidth(350);
+                estilizarCampos(txtAccion);
 
                 camposEspecificos.getChildren().addAll(lblTeclas, txtTeclas, lblAccion, txtAccion);
  
@@ -131,10 +205,14 @@ public class FormularioInstrumento {
                 Label lblPiezas = new Label("Cantidad de piezas: ");
                 txtPiezas = new TextField();
                 txtPiezas.setPromptText("Ej: 5");
+                txtPiezas.setMaxWidth(350);
+                estilizarCampos(txtPiezas);
 
                 Label lblParche = new Label("Tipo de parche: ");
                 txtParche = new TextField();
                 txtParche.setPromptText("Ej: Sintético");
+                txtParche.setMaxWidth(350);
+                estilizarCampos(txtParche);
 
                 camposEspecificos.getChildren().addAll(lblPiezas, txtPiezas, lblParche, txtParche);
 
@@ -143,6 +221,58 @@ public class FormularioInstrumento {
 
         btnRegistrar.setOnAction(e -> registrarInstrumento());
         cargarMusicos();
+
+       }
+
+        public FormularioInstrumento(InstrumentoController controller, Instrumento instrumento) {
+
+            this(controller);
+            this.instrumentoEditar = instrumento;
+            cargarDatosInstrumento();
+    }
+
+    private void cargarDatosInstrumento() {
+
+        txtCodigo.setText(instrumentoEditar.getCodigo());
+        txtCodigo.setDisable(true);
+
+        txtMarca.setText(instrumentoEditar.getMarca());
+        txtModelo.setText(instrumentoEditar.getModelo());
+        txtAnioFabricacion.setText(String.valueOf(instrumentoEditar.getAnioFabricacion()));
+        txtCosto.setText(String.valueOf(instrumentoEditar.getCostoBase()));
+
+        cmbMusico.setValue(instrumentoEditar.getMusico());
+
+        if (instrumentoEditar instanceof Guitarra) {
+
+            Guitarra guitarra = (Guitarra) instrumentoEditar;
+
+            cmbTipo.setValue("Guitarra");
+            cmbTipo.getOnAction().handle(new ActionEvent());
+
+            txtCuerdas.setText(String.valueOf(guitarra.getCuerdas()));
+            txtTipoGuitarra.setText(guitarra.getTipoGuitarra());
+
+        } else if (instrumentoEditar instanceof Teclado) {
+
+            Teclado teclado = (Teclado) instrumentoEditar;
+
+            cmbTipo.setValue("Teclado");
+            cmbTipo.getOnAction().handle(new ActionEvent());
+
+            txtTeclas.setText(String.valueOf(teclado.getTeclas()));
+            txtAccion.setText(teclado.getTipoAccion());
+
+        } else if (instrumentoEditar instanceof Percusion) {
+
+            Percusion percusion = (Percusion) instrumentoEditar;
+
+            cmbTipo.setValue("Percusion");
+            cmbTipo.getOnAction().handle(new ActionEvent());
+
+            txtPiezas.setText(String.valueOf(percusion.getPiezas()));
+            txtParche.setText(percusion.getTipoParche());
+        }
     }
 
     private void cargarMusicos(){
@@ -172,21 +302,30 @@ public class FormularioInstrumento {
             
             Instrumento instrumento = crearInstrumento();
 
-            if (controller.buscarInstrumento(instrumento.getCodigo()) != null) {
+            if (instrumentoEditar == null && controller.buscarInstrumento(instrumento.getCodigo()) != null) {
                 
                 throw new IllegalArgumentException("Ya existe un instrumento con el codigo " + instrumento.getCodigo());
             }
 
-            if (controller.registrarInstrumento(instrumento)) {
+            boolean resultado = instrumentoEditar == null
+                ? controller.registrarInstrumento(instrumento)
+                : controller.actualizarInstrumento(instrumento);
+
+            if (resultado) {
                 
-                mostrarMensaje(Alert.AlertType.INFORMATION, "Instrumento registrado correctamente");
+                String mensaje = instrumentoEditar == null
+
+                    ? "Instrumento registrado correctamente"
+                    : "Instrumento actualizado correctamente";
+
+                    mostrarMensaje(Alert.AlertType.INFORMATION, mensaje);
 
                 Stage ventana = (Stage) root.getScene().getWindow();
                 ventana.close();
             }
 
             else {
-                mostrarMensaje(Alert.AlertType.ERROR, "No se pudo registrar el instrumento, por favor, revise la conexion con la base de datos");
+                mostrarMensaje(Alert.AlertType.ERROR, "No se pudo guardar el instrumento. Revise la conexion con la base de datos");
             }
         }
         catch (IllegalArgumentException e) {
@@ -218,18 +357,22 @@ public class FormularioInstrumento {
             throw new IllegalArgumentException("Debe seleccionar un tipo de instrumento");
         }
 
+        Estado estado = instrumentoEditar == null
+            ? Estado.RECIBIDO
+            : instrumentoEditar.getEstado();
+
         switch (tipo) {
             case "Guitarra":
                 
-                return new Guitarra(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtCuerdas, "Cantidad de cuerdas"), leerOpcion(txtTipoGuitarra, "Tipo de guitarra", "Acústica", "Eléctrica", "Clásica"));
+                return new Guitarra(codigo, marca, modelo, anio, costo, estado, musico, leerEntero(txtCuerdas, "Cantidad de cuerdas"), leerOpcion(txtTipoGuitarra, "Tipo de guitarra", "Acústica", "Eléctrica", "Clásica"));
 
             case "Teclado":
 
-                return new Teclado(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtTeclas, "Cantidad de teclas"), leerOpcion(txtAccion, "Tipo de accion", "Sin peso", "Semipesada", "Pesada"));
+                return new Teclado(codigo, marca, modelo, anio, costo, estado, musico, leerEntero(txtTeclas, "Cantidad de teclas"), leerOpcion(txtAccion, "Tipo de accion", "Sin peso", "Semipesada", "Pesada"));
 
             case "Percusion":
 
-                return new Percusion(codigo, marca, modelo, anio, costo, Estado.RECIBIDO, musico, leerEntero(txtPiezas, "Cantidad de piezas"), leerOpcion(txtParche, "Tipo de parche", "Sintético", "Natural"));
+                return new Percusion(codigo, marca, modelo, anio, costo, estado, musico, leerEntero(txtPiezas, "Cantidad de piezas"), leerOpcion(txtParche, "Tipo de parche", "Sintético", "Natural"));
         
             default:
                 throw new IllegalArgumentException("Tipó de instrumento no reconocido");
@@ -310,6 +453,33 @@ public class FormularioInstrumento {
 
         txtPiezas = null;
         txtParche = null;
+    }
+
+    private void estilizarCampos (TextField campo) {
+
+        campo.setStyle(
+
+            "-fx-background-color: white;" +
+            "-fx-border-color: #C9D1DC;" +
+            "-fx-border-radius: 6px;" +
+            "-fx-background-radius: 6px;" +
+            "-fx-padding: 8px;" +
+            "-fx-font-size: 13px;"
+
+        );
+    }
+
+    private void estilizarCombo (ComboBox<?> campo) {
+
+        campo.setStyle(
+
+            "-fx-background-color: white;" +
+            "-fx-border-color: #C9D1DC;" +
+            "-fx-border-radius: 6px;" +
+            "-fx-background-radius: 6px;" +
+            "-fx-font-size: 13px;"
+        );
+
     }
 
     public VBox getRoot () {
