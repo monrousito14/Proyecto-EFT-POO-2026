@@ -25,6 +25,7 @@ import javafx.event.ActionEvent;
 public class FormularioInstrumento {
 
     private VBox root;
+    private Label lblMensaje;
 
     private TextField txtCodigo;
     private TextField txtMarca;
@@ -50,6 +51,8 @@ public class FormularioInstrumento {
     private InstrumentoController controller;
 
     private Instrumento instrumentoEditar;
+
+    private boolean guardado = false;
 
     public FormularioInstrumento(InstrumentoController controller) {
 
@@ -91,6 +94,15 @@ public class FormularioInstrumento {
         );
 
         VBox formulario = new VBox(12);
+
+        lblMensaje = new Label();
+        lblMensaje.setMaxWidth(Double.MAX_VALUE);
+        lblMensaje.setAlignment(javafx.geometry.Pos.CENTER);
+        lblMensaje.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
+        lblMensaje.setWrapText(true);
+        lblMensaje.setVisible(false);
+        lblMensaje.setManaged(false);
+
         formulario.setPadding(new javafx.geometry.Insets(25));
 
         Label lblCodigo = new Label("Codigo: ");
@@ -151,7 +163,7 @@ public class FormularioInstrumento {
 
         cmbTipo.getItems().addAll("Guitarra", "Teclado", "Percusion");
 
-        formulario.getChildren().addAll(lblCodigo, txtCodigo, lblMarca, txtMarca, lblModelo, txtModelo, lblAnio, txtAnioFabricacion, lblCosto, txtCosto, lblMusico, cmbMusico, lblTipo, cmbTipo, camposEspecificos, btnRegistrar);
+        formulario.getChildren().addAll(lblMensaje ,lblCodigo, txtCodigo, lblMarca, txtMarca, lblModelo, txtModelo, lblAnio, txtAnioFabricacion, lblCosto, txtCosto, lblMusico, cmbMusico, lblTipo, cmbTipo, camposEspecificos, btnRegistrar);
 
         root.getChildren().addAll(header, formulario);
 
@@ -312,14 +324,9 @@ public class FormularioInstrumento {
                 : controller.actualizarInstrumento(instrumento);
 
             if (resultado) {
+
+                guardado = true;
                 
-                String mensaje = instrumentoEditar == null
-
-                    ? "Instrumento registrado correctamente"
-                    : "Instrumento actualizado correctamente";
-
-                    mostrarMensaje(Alert.AlertType.INFORMATION, mensaje);
-
                 Stage ventana = (Stage) root.getScene().getWindow();
                 ventana.close();
             }
@@ -427,11 +434,24 @@ public class FormularioInstrumento {
 
     private void mostrarMensaje(Alert.AlertType tipo, String mensaje){
 
-        Alert alerta = new Alert(tipo);
-        
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje);
-        alerta.showAndWait();
+       lblMensaje.setText(mensaje);
+
+       if (tipo == Alert.AlertType.ERROR) {
+
+            lblMensaje.setStyle(
+
+                "-fx-background-color: #FDECEA;" +
+                "-fx-text-fill: #B71C1C;" +
+                "-fx-padding: 10px;" +
+                "-fx-background-radius: 6px;" +
+                "-fx-font-weight: bold;"
+
+
+            );
+       }
+
+       lblMensaje.setVisible(true);
+       lblMensaje.setManaged(true);
     }
 
     private void limpiarCampos(){
@@ -485,6 +505,11 @@ public class FormularioInstrumento {
     public VBox getRoot () {
 
         return root;
+    }
+
+    public boolean isGuardado() {
+
+        return guardado;
     }
     
 }

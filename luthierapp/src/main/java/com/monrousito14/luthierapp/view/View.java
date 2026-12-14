@@ -34,6 +34,7 @@ public class View {
     private TextField buscador = new TextField();
     private Label lblCantidad = new Label();
     private Label lblCostoTotal = new Label();
+    private Label lblMensaje = new Label();
     private Button btnNuevo = new Button ("Nuevo");
     private Button btnEditar = new Button ("Editar");
     private Button btnEliminar = new Button ("Eliminar");
@@ -45,6 +46,11 @@ public class View {
 
         this.controller = controller;
         this.root = new BorderPane();
+
+        lblMensaje.setMaxWidth(Double.MAX_VALUE);
+        lblMensaje.setAlignment(Pos.CENTER);
+        lblMensaje.setVisible(false);
+        lblMensaje.setManaged(false);
 
         Label titulo = new Label  ("Taller de Lutheria Reloncavi");
         Label subtitulo = new Label ("Gestion de Instrumentos");
@@ -152,7 +158,7 @@ colCosto.setCellValueFactory(cell ->
         });
                
         VBox contenido = new VBox(15);
-        contenido.getChildren().addAll(tituloSeccion, buscador, tablaInstrumentos);
+        contenido.getChildren().addAll(lblMensaje ,tituloSeccion, buscador, tablaInstrumentos);
         contenido.setStyle(
 
             "-fx-background-color: #F1F2F5;" +
@@ -247,6 +253,7 @@ colCosto.setCellValueFactory(cell ->
             FormularioInstrumento formulario = new FormularioInstrumento(controller);
 
             Stage ventana = new Stage();
+            ventana.initOwner(root.getScene().getWindow());
             ventana.setTitle("Registrar instrumento");
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setScene(new Scene (formulario.getRoot()));
@@ -254,6 +261,11 @@ colCosto.setCellValueFactory(cell ->
             ventana.showAndWait();
 
             cargarInstrumentos();
+
+            if (formulario.isGuardado()) {
+
+                mostrarMensaje("Instrumento registrado correctamente");
+            }
         });
 
         btnEditar.setOnAction(e -> {
@@ -273,6 +285,7 @@ colCosto.setCellValueFactory(cell ->
             FormularioInstrumento formulario = new FormularioInstrumento(controller, seleccionado);
 
             Stage ventana = new Stage();
+            ventana.initOwner(root.getScene().getWindow());
             ventana.setTitle("Editar instrumento");
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setScene(new Scene(formulario.getRoot()));
@@ -280,6 +293,11 @@ colCosto.setCellValueFactory(cell ->
             ventana.showAndWait();
 
             cargarInstrumentos();
+
+            if (formulario.isGuardado()) {
+
+                mostrarMensaje("Instrumento actualizado correctamente");
+            }
 
         });
 
@@ -433,6 +451,23 @@ colCosto.setCellValueFactory(cell ->
         }
 
         lblCostoTotal.setText("Costo total: $" + suma);
+    }
+
+    public void mostrarMensaje(String mensaje) {
+
+        lblMensaje.setText(mensaje);
+
+        lblMensaje.setStyle(
+
+            "-fx-background-color: #E2F5E9;" +
+            "-fx-text-fill: #216E39;" +
+            "-fx-padding: 10px;" +
+            "-fx-background-radius: 6px;" +
+            "-fx-font-weight: bold;"
+        );
+
+        lblMensaje.setVisible(true);
+        lblMensaje.setManaged(true);
     }
     
 }
